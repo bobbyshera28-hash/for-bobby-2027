@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#040108" />
+  <title>Happy New Year 2027, Bobby ✨</title>
+  <meta name="description" content="A glowing particle flower bouquet and heartfelt Hinglish New Year letter for Bobby." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="stage">
+    <canvas id="scene" aria-label="Animated glowing flower bouquet with butterfly and golden heart"></canvas>
+
+    <!-- Soft ambient vignette -->
+    <div class="vignette" aria-hidden="true"></div>
+
+    <!-- Poetic Header (fades in gently once the golden heart forms) -->
+    <header class="dedication-header" id="dedicationHeader">
+      <p class="dedication-eyebrow" id="dedicationEyebrow">Cheers to 2027, Bobby ✨</p>
+      <h1 class="dedication-title" id="dedicationTitle">Happy New Year</h1>
+    </header>
+
+    <!-- Cute Animated Panda Button to Open the Letter -->
+    <button type="button" class="panda-widget" id="pandaBtn" aria-label="Cute panda holding a letter - Click me to open">
+      <span class="panda-bubble" aria-hidden="true">Click me! 💌</span>
+      <svg class="panda-svg" viewBox="0 0 120 126" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Soft glow shadow under panda -->
+        <ellipse cx="60" cy="116" rx="32" ry="7" fill="rgba(0,0,0,0.45)" />
+        <!-- Ears -->
+        <circle cx="32" cy="30" r="14" fill="#231c29" />
+        <circle cx="32" cy="30" r="7.5" fill="#4f374b" />
+        <circle cx="88" cy="30" r="14" fill="#231c29" />
+        <circle cx="88" cy="30" r="7.5" fill="#4f374b" />
+        <!-- Feet -->
+        <ellipse cx="42" cy="109" rx="12" ry="9" fill="#231c29" />
+        <ellipse cx="42" cy="110" rx="5.5" ry="4" fill="#f5a7c0" opacity="0.85" />
+        <ellipse cx="78" cy="109" rx="12" ry="9" fill="#231c29" />
+        <ellipse cx="78" cy="110" rx="5.5" ry="4" fill="#f5a7c0" opacity="0.85" />
+        <!-- Chubby body -->
+        <ellipse cx="60" cy="89" rx="30" ry="25" fill="#fff9fb" />
+        <!-- Cute shoulder strap -->
+        <path d="M33 78 Q60 98 87 78 L86 87 Q60 105 34 87 Z" fill="#231c29" opacity="0.92" />
+        <!-- Head -->
+        <ellipse cx="60" cy="52" rx="35" ry="30" fill="#fff9fb" />
+        <!-- Eye patches -->
+        <ellipse cx="44" cy="52" rx="11" ry="9.5" transform="rotate(-14 44 52)" fill="#231c29" />
+        <ellipse cx="76" cy="52" rx="11" ry="9.5" transform="rotate(14 76 52)" fill="#231c29" />
+        <!-- Blinking sparkling eyes -->
+        <g class="panda-eyes">
+          <circle cx="45" cy="51" r="4.8" fill="#120c18" />
+          <circle cx="46.8" cy="49.2" r="1.9" fill="#fff" />
+          <circle cx="43.8" cy="52.6" r="0.9" fill="#fff" opacity="0.7" />
+          <circle cx="75" cy="51" r="4.8" fill="#120c18" />
+          <circle cx="76.8" cy="49.2" r="1.9" fill="#fff" />
+          <circle cx="73.8" cy="52.6" r="0.9" fill="#fff" opacity="0.7" />
+        </g>
+        <!-- Rosy blushing cheeks -->
+        <ellipse cx="32" cy="61" rx="6.5" ry="4" fill="#ff94b8" opacity="0.58" />
+        <ellipse cx="88" cy="61" rx="6.5" ry="4" fill="#ff94b8" opacity="0.58" />
+        <!-- Cute nose & smile -->
+        <ellipse cx="60" cy="59" rx="4.2" ry="3" fill="#2b1e30" />
+        <path d="M54 64 Q60 69 66 64" fill="none" stroke="#2b1e30" stroke-width="2.1" stroke-linecap="round" />
+        <!-- Waving left paw -->
+        <g class="panda-wave">
+          <ellipse cx="27" cy="79" rx="9" ry="12" transform="rotate(-32 27 79)" fill="#231c29" />
+          <circle cx="23.5" cy="73" r="3.4" fill="#f5a7c0" opacity="0.82" />
+        </g>
+        <!-- Right paw holding cute letter envelope -->
+        <g class="panda-letter">
+          <rect x="64" y="79" width="32" height="22" rx="4" fill="#fff4f7" stroke="#f5d38c" stroke-width="1.6" />
+          <path d="M65 81 L80 92 L95 81" fill="none" stroke="#f0a8be" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- Tiny pink heart seal -->
+          <path d="M80 94 C77 91.5 76.5 89 78.3 88.2 C79.3 87.8 80 88.6 80 88.6 C80 88.6 80.7 87.8 81.7 88.2 C83.5 89 83 91.5 80 94 Z" fill="#ff4b8b" />
+        </g>
+        <ellipse cx="90" cy="91" rx="8.5" ry="10.5" transform="rotate(24 90 91)" fill="#231c29" />
+      </svg>
+    </button>
+
+    <!-- Subtle bottom poetic hint + controls -->
+    <div class="bottom-dock">
+      <p class="tap-hint" id="tapHint">Tap anywhere for stardust ✨</p>
+      <nav class="control-pill" aria-label="Bouquet controls">
+        <button type="button" class="pill-btn" id="replayBtn" title="Replay animation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+          <span>Replay</span>
+        </button>
+
+        <button type="button" class="pill-btn letter-cta" id="noteBtn" title="Read New Year letter">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+          <span>Letter</span>
+        </button>
+
+        <button type="button" class="pill-btn" id="shareBtn" title="Personalize and share link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="3" />
+            <circle cx="6" cy="12" r="3" />
+            <circle cx="18" cy="19" r="3" />
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+          </svg>
+          <span>Share</span>
+        </button>
+
+        <button type="button" class="pill-btn icon-only" id="soundBtn" aria-pressed="false" title="Toggle soft music chimes">
+          <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <line x1="23" y1="9" x2="17" y2="15" />
+            <line x1="17" y1="9" x2="23" y2="15" />
+          </svg>
+          <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+          </svg>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Elegant Hinglish New Year Letter Modal -->
+    <div class="modal-backdrop" id="noteModal" role="dialog" aria-modal="true" aria-labelledby="noteTitle" hidden>
+      <div class="modal-card note-card letter-card">
+        <button type="button" class="modal-close" data-close="noteModal" aria-label="Close letter">&times;</button>
+        <div class="card-ornament" aria-hidden="true">
+          <span class="orn-line"></span>
+          <span class="orn-heart">✨</span>
+          <span class="orn-line"></span>
+        </div>
+        <p class="note-kicker" id="noteToLabel">Meri pyaari Bobby,</p>
+        <h2 class="note-heading" id="noteTitle">Happy New Year 2027</h2>
+        <div class="note-body letter-body" id="noteBody"></div>
+        <p class="note-signoff" id="noteFromLabel">— Hamesha tere saath, dil se ❤️</p>
+      </div>
+    </div>
+
+    <!-- Personalize & Share Modal -->
+    <div class="modal-backdrop" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareTitle" hidden>
+      <div class="modal-card share-card">
+        <button type="button" class="modal-close" data-close="shareModal" aria-label="Close share dialog">&times;</button>
+        <h2 class="share-heading" id="shareTitle">Dost Ko Bhejo ✨</h2>
+        <p class="share-subtitle">Apne dost ka naam aur Hinglish New Year message daalo, phir link copy karke WhatsApp par bhej do!</p>
+
+        <form id="shareForm" class="share-form" novalidate>
+          <label class="field">
+            <span>Dost Ka Naam</span>
+            <input type="text" id="inputTo" maxlength="40" placeholder="e.g., Priya, Aarav, Bestie" />
+          </label>
+          <label class="field">
+            <span>Tumhara Message (Hinglish)</span>
+            <textarea id="inputMsg" rows="4" maxlength="500" placeholder="Apna dil se likha Happy New Year message yahan daalo..."></textarea>
+          </label>
+          <label class="field">
+            <span>Tumhara Naam (From)</span>
+            <input type="text" id="inputFrom" maxlength="40" placeholder="e.g., Rahul" />
+          </label>
+
+          <div class="share-actions">
+            <button type="button" class="secondary-btn" id="previewBtn">Preview</button>
+            <button type="submit" class="primary-btn" id="copyLinkBtn">Copy Link</button>
+          </div>
+          <p class="copy-toast" id="copyToast" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="bouquet.js"></script>
+</body>
+</html>
